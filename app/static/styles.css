@@ -573,3 +573,25 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .tour-card h2 { margin: 2px 0 6px; font-size: 1.1rem; }
 .tour-card .row { margin: 12px 0 0; }
 @media (prefers-reduced-motion: reduce) { .tour-spot { transition: none; } }
+
+/* AI-generated label */
+.chip-ai { display: inline-flex; align-items: center; gap: 4px; border-color: var(--accent); }
+.chip-ai svg { color: var(--accent); }
+
+/* Feedback pill, bottom right */
+.feedback-pill { position: fixed; right: 14px; bottom: 14px; z-index: 50; padding: 8px 14px; border-radius: 999px;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line); font-size: .9rem; text-decoration: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .25); }
+.feedback-pill:hover { border-color: var(--accent); text-decoration: none; }
+.kind-list { display: grid; gap: 8px; border: 0; padding: 0; margin: 0 0 12px; }
+.kind-list label { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.kind-list label:has(input:checked) { border-color: var(--accent); }
+.kind-list .fine { display: block; margin-left: 24px; }
+@media print { .feedback-pill { display: none; } }
+
+/* About the author */
+.author { max-width: 46rem; }
+.author blockquote { margin: 18px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--accent); }
+.author blockquote p { margin: 0 0 6px; font-size: 1.1rem; }
+.author blockquote footer { color: var(--muted, inherit); font-size: .9rem; }
+.author .sources li { margin-bottom: 6px; }

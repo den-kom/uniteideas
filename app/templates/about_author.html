@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}About the author - UniteIdeas{% endblock %}
+{% block meta_description %}Denis Komyza builds UniteIdeas on his own as a side project. Why it exists, what he believes about ideas, and the experience behind it.{% endblock %}
+{% block jsonld %}{{ jsonld(site_jsonld()) }}{% endblock %}
+{% block content %}
+<article class="prose author">
+<h1>About the author</h1>
+<p class="lede">I'm Denis Komyza. I build UniteIdeas on my own, as a side project. This page explains why, what I believe about ideas, and the experience behind the site, so you can decide how far to trust it.</p>
+
+<h2>Why I built UniteIdeas</h2>
+<p>The world is full of people with good ideas, and most of those ideas never get built. Some are never shared, because their owner is afraid someone will take them. Others are dropped the day the owner finds out that someone has already had the same idea.</p>
+<p>That upsets me. The idea might have been a good one, and that person might have been exactly the right one to take it further.</p>
+<p>UniteIdeas is my answer. You share your idea and get a timestamp, a mark in time that says you put it out there. The timestamp is there to encourage you to keep going. If you find a similar idea, that is not a reason to stop: join the people behind it, or make your own version, and team up with others who care about the same thing. It is a place for like-minded people to get together and build proofs of concept.</p>
+<p>If you truly believe in an idea, you will want to see it take shape more than you want to take the credit for it.</p>
+
+<h2>What I believe</h2>
+<p>No idea comes out of thin air. Every idea is a combination of many people's ideas, built up over time. People have said so for a long time:</p>
+
+<blockquote>
+  <p>If I have seen further it is by standing on ye sholders of Giants.</p>
+  <footer>Isaac Newton, letter to Robert Hooke, 5 February 1675/76 <a href="#src-newton" class="fine">[1]</a></footer>
+</blockquote>
+<blockquote>
+  <p>He who receives an idea from me, receives instruction himself without lessening mine; as he who lights his taper at mine, receives light without darkening me.</p>
+  <footer>Thomas Jefferson, letter to Isaac McPherson, 13 August 1813 <a href="#src-jefferson" class="fine">[2]</a></footer>
+</blockquote>
+<blockquote>
+  <p>Well, the people, I would say. There is no patent. Could you patent the sun?</p>
+  <footer>Jonas Salk, asked by Edward R. Murrow who owned the patent on the polio vaccine, 1955 <a href="#src-salk" class="fine">[3]</a></footer>
+</blockquote>
+<p>On 30 April 1993 CERN put the software behind the World Wide Web into the public domain, and the web grew from there <a href="#src-cern" class="fine">[4]</a>.</p>
+<p>Two people whose way of thinking has shaped mine are Nikola Tesla and Jacque Fresco. Fresco, the designer behind The Venus Project, wrote of "the wise application of the best of what we collectively already know" <a href="#src-venus" class="fine">[5]</a>. These are influences, not endorsements of everything these people said or did.</p>
+<p>If you later choose to pursue a patent or a business around your idea, that is your choice. It is outside what this site does. UniteIdeas is for sharing ideas, finding a team and building a first prototype, so that you can take it further afterwards.</p>
+
+<h2>What the timestamp is, and what it is not</h2>
+<p>When you submit an idea, UniteIdeas records a fingerprint of it with an independent public timestamp service. It leaves a mark in time, a small entry in the history of the idea. It does not prove you were first, it does not give you ownership, and it is not legal advice. <a href="/how-it-works">How it works</a> explains the details.</p>
+
+<h2>About me</h2>
+<p>I'm an RPA (robotic process automation) developer in Melbourne, with more than 15 years in IT.</p>
+<ul>
+  <li>Since 2021 I have built automation at Accent Group, a large Australian and New Zealand retailer, using UiPath, Alteryx and scripting. My largest project processes more than 500 banking files a day and produces the management reports.</li>
+  <li>Before that I spent about five years at MyDeal.com.au as system administrator and RPA lead. I introduced robotic process automation there, looked after the servers and networks, and built machine learning solutions.</li>
+  <li>I started in network engineering: the Cisco Live network in Melbourne in 2013, then Logicalis, on projects for Swinburne University, the Country Fire Authority and the Emergency Services Telecommunications Authority.</li>
+  <li>I also write software, in C#, Python and the web stack, and I built this site myself, with an AI assistant helping along the way.</li>
+</ul>
+<p>I studied at Deakin University and Victoria University, and I am proud to be an alumnus of both. At Deakin I did media and communication with a major in psychology, which taught me how people communicate and why they do what they do. At Victoria University I studied IT, from a diploma through to a Bachelor of Information Technology in network and systems computing, and that is the foundation I still work from.</p>
+<p>In July 2016 I took part in the European Innovation Academy in France as a team leader. EIA is a non-profit, three-week programme where students from many countries form teams and build a startup, guided by mentors and speakers from industry <a href="#src-eia" class="fine">[6]</a>. My team built Keymates, a community platform that helps students form teams. It was an intense and educational experience and I recommend the programme. It showed me what a team with the right mix of people can build in a few weeks, which is the idea at the heart of UniteIdeas.</p>
+
+<h2>Where UniteIdeas is today, and where I want to take it</h2>
+<ul>
+  <li>It is early and it is free. It is a side project run by me, and there is no company behind it yet. I would rather get the product and the community right first.</li>
+  <li>The first goal is a small, active community that shares ideas, forms teams and builds proofs of concept, with AI as one of the tools.</li>
+  <li>Later I would like to work with universities and incubators. One example is a semester in which students use UniteIdeas to share ideas and build a proof of concept that is assessed as part of the course, with programmes such as EIA as a pathway for the strongest teams. Nothing is agreed yet. It is where I want to take it.</li>
+  <li>The people I would most like to hear from are members who share ideas, mentors, developers and designers who want to build, and universities and incubators who see a fit.</li>
+</ul>
+
+<h2>Get in touch</h2>
+<p>For anything about UniteIdeas, write to <a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a> or use the <a href="/feedback">feedback form</a>. If you are interested in joining the journey, I would like to hear from you.</p>
+<p>
+  <a href="https://www.deniskomyza.com" rel="noopener">deniskomyza.com</a> ·
+  <a href="https://www.linkedin.com/in/denis-komyza-25144859" rel="noopener">LinkedIn</a>
+</p>
+
+<h2>Sources</h2>
+<ol class="fine sources">
+  <li id="src-newton">Isaac Newton, letter to Robert Hooke, 5 February 1675 (Old Style). Historical Society of Pennsylvania digital library, <a href="https://digitallibrary.hsp.org/Detail/objects/9792" rel="noopener">digitallibrary.hsp.org</a>. Spelling as in the letter.</li>
+  <li id="src-jefferson">Thomas Jefferson to Isaac McPherson, Monticello, 13 August 1813. <a href="https://founders.archives.gov/documents/Jefferson/03-06-02-0322" rel="noopener">Founders Online, US National Archives</a>; the passage is also in <a href="https://tjrs.monticello.org/node/293" rel="noopener">Thomas Jefferson Retirement Series, Monticello</a>. Spelling modernised.</li>
+  <li id="src-salk">Jonas Salk in conversation with Edward R. Murrow, <i>See It Now</i>, CBS, 12 April 1955. Quoted by <a href="https://www.historyofvaccines.org/blog/vaccine-patents-and-public-health" rel="noopener">History of Vaccines, College of Physicians of Philadelphia</a>.</li>
+  <li id="src-cern">CERN, <a href="https://home.cern/topics/birth-web/licensing-web" rel="noopener">Licensing the Web</a>.</li>
+  <li id="src-venus">The Venus Project, <a href="https://www.thevenusproject.com/" rel="noopener">thevenusproject.com</a>, home page.</li>
+  <li id="src-eia">European Innovation Academy, <a href="https://www.inacademy.eu/" rel="noopener">inacademy.eu</a>; programme description also in <a href="https://globalventuring.com/university/qa-european-innovation-academy/" rel="noopener">Global Venturing, Q&amp;A: European Innovation Academy</a> (2014).</li>
+</ol>
+</article>
+{% endblock %}

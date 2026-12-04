@@ -38,6 +38,7 @@ STATIC_PAGES = (
     ("/connect-teams", "monthly", "0.5"),
     ("/verify", "monthly", "0.6"),
     ("/about", "monthly", "0.5"),
+    ("/about-the-author", "monthly", "0.6"),
     ("/faq", "monthly", "0.6"),
     ("/contact", "yearly", "0.3"),
     ("/terms", "yearly", "0.3"),

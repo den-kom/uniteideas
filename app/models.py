@@ -155,6 +155,8 @@ class Idea(Base):
     summary: Mapped[str] = mapped_column(String(300))
     category: Mapped[str] = mapped_column(String(80), default="general")
     idea_type: Mapped[str] = mapped_column(String(20), default="digital")
+    # Self-declared: the idea itself was invented by an AI. Not part of the timestamped fingerprint.
+    ai_generated: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
     public_body: Mapped[str] = mapped_column(Text, default="")
     sealed_blob: Mapped[str] = mapped_column(Text, default="")
     sealed_revealed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
@@ -343,6 +345,22 @@ class InviteRequest(Base):
     about: Mapped[str] = mapped_column(String(1000), default="")
     status: Mapped[str] = mapped_column(String(20), default="new", index=True)  # new | invited | dismissed
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
+
+
+class Feedback(Base):
+    """A message from a visitor or member through the feedback form."""
+
+    __tablename__ = "feedback"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    kind: Mapped[str] = mapped_column(String(20), index=True)  # see app/feedback.py KINDS
+    message: Mapped[str] = mapped_column(String(4000))
+    reply_email: Mapped[str] = mapped_column(String(320), default="")
+    user_id: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    page: Mapped[str] = mapped_column(String(300), default="")
+    status: Mapped[str] = mapped_column(String(20), default="new", index=True)  # new | seen | planned | done | declined
+    admin_note: Mapped[str] = mapped_column(String(1000), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, index=True)
 
 
 class PocBuild(Base):

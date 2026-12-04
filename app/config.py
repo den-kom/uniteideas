@@ -22,7 +22,7 @@ ALLOWED_UPLOAD_TYPES = {
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
 # Bump when the terms or privacy policy change in a way members must accept again.
-LEGAL_VERSION = "draft-2026-10-16"
+LEGAL_VERSION = "draft-2026-12-04"
 LEGAL_UPDATED = "16 October 2026"
 
 

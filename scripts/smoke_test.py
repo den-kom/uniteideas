@@ -541,6 +541,7 @@ def main() -> None:
         check("robot accounts cannot be edited", "Robot accounts cannot be changed" in bot_role.text)
 
     check_tier1()
+    check_launch_content()
     check_base_url_resolution()
     print(f"\n{len(PASSED)} checks passed")
 
@@ -764,6 +765,88 @@ def check_tier1() -> None:
             sp2.get(_login_link(sp2, "bad2@example.com", "Bad Two"))
             sp2.post("/submit", data={"title": "More counterfeit passports", "summary": "Fake passports and counterfeit documents for sale.", "public_body": "counterfeit"})
         check("tier1: a second notice of the same kind is throttled", len(list(outbox.glob("*owner_at_example.com*"))) == count_before)
+
+
+def check_launch_content() -> None:
+    """Wording, About the author, the AI-generated flag and the feedback form."""
+    from sqlalchemy import select
+
+    from app.db import SessionLocal
+    from app.models import Feedback, Idea
+
+    _reset_rates()
+    with TestClient(app) as admin, TestClient(app) as poster, TestClient(app) as anon:
+        admin.get(_login_link(admin, "owner@example.com"))
+        home = anon.get("/").text
+        check("launch: home no longer says prove it or had it first", "Prove it" not in home and "had it first" not in home and "Timestamp it" in home)
+        author = anon.get("/about-the-author")
+        check("launch: About the author page renders", author.status_code == 200 and "Denis Komyza" in author.text)
+        check("launch: every quote has a source link", all(k in author.text for k in ("src-newton", "src-jefferson", "src-salk", "src-cern", "src-venus", "src-eia")))
+        check("launch: the page links to the author's website and LinkedIn", "deniskomyza.com" in author.text and "linkedin.com/in/denis-komyza" in author.text)
+        check("launch: the author page is in the sitemap", "/about-the-author" in anon.get("/sitemap.xml").text)
+        check("launch: terms have an AI section", 'id="ai"' in anon.get("/terms").text)
+        check("launch: footer says timestamps are not proof of who was first", "do not prove who had an idea first" in home)
+
+        # AI flag
+        _reset_rates()
+        poster.get(_login_link(poster, "aiposter@example.com", "AI Poster"))
+        poster.post("/onboarding/complete")
+        check("launch: the submit form has the AI checkbox", 'name="ai_generated"' in poster.get("/submit").text)
+        base = {"summary": "A summary that is long enough to pass.", "public_body": "Body text."}
+        r1 = poster.post("/submit", data={**base, "title": "Human made idea alpha"}, follow_redirects=False)
+        check("launch: a normal idea is accepted", r1.status_code == 303)
+        for _ in range(1):
+            r2 = admin.post("/submit", data={**base, "title": "Robot invented idea beta", "ai_generated": "1"}, follow_redirects=False)
+        check("launch: an AI-flagged idea is accepted", r2.status_code == 303)
+        with SessionLocal() as db:
+            ai_row = db.scalar(select(Idea).where(Idea.title == "Robot invented idea beta"))
+            human_row = db.scalar(select(Idea).where(Idea.title == "Human made idea alpha"))
+        check("launch: the flag is saved", ai_row.ai_generated is True and human_row.ai_generated is False)
+        everything = anon.get("/ideas").text
+        check("launch: the feed shows both by default, with a label on the AI one", "Human made idea alpha" in everything and "Robot invented idea beta" in everything and "AI-generated" in everything)
+        hidden = anon.get("/ideas?ai=hide").text
+        check("launch: the filter can hide AI-generated ideas", "Human made idea alpha" in hidden and "Robot invented idea beta" not in hidden)
+        only = anon.get("/ideas?ai=only").text
+        check("launch: the filter can show only AI-generated ideas", "Robot invented idea beta" in only and "Human made idea alpha" not in only)
+        check("launch: the idea page labels it", "AI-generated" in anon.get(f"/ideas/{ai_row.id}").text)
+        wait = poster.post("/submit", data={**base, "title": "Too soon gamma", "ai_generated": "1"})
+        check("launch: a held-back draft keeps the AI tick", wait.status_code == 429 and "checked" in wait.text.split('name="ai_generated"')[1][:60])
+
+        # Feedback
+        _reset_rates()
+        outbox = Path(os.environ["OUTBOX_DIR"])
+        for f in outbox.glob("*contact*"):
+            f.unlink()
+        check("launch: the feedback form renders every category", all(label in anon.get("/feedback").text for label in ("Something is broken", "A suggestion", "Something is confusing", "Something you like", "A question", "Partnership or collaboration", "safety, privacy or copyright")))
+        check("launch: the feedback link is on every page", 'href="/feedback"' in home)
+        anon.post("/feedback", data={"kind": "bug", "message": "The vote button does nothing on my phone", "reply_email": "visitor@example.com", "from_page": "/ideas"})
+        anon.post("/feedback", data={"kind": "suggestion", "message": "Please add a dark mode toggle somewhere obvious"})
+        mails = [f.read_text() for f in sorted(outbox.glob("*contact*"))]
+        check("launch: a bug report is emailed with a [UI-bug] subject", any("Subject: [UI-bug] The vote button does nothing" in m for m in mails))
+        check("launch: a suggestion is emailed with a [UI-suggestion] subject", any("Subject: [UI-suggestion]" in m for m in mails))
+        check("launch: the email carries the page and reply address", any("Page: /ideas" in m and "Reply to: visitor@example.com" in m for m in mails))
+        bad = anon.post("/feedback", data={"kind": "nonsense", "message": "hello there"}, follow_redirects=True)
+        check("launch: an unknown category is refused", "Choose what kind" in bad.text)
+        short = anon.post("/feedback", data={"kind": "bug", "message": "x"}, follow_redirects=True)
+        check("launch: a too-short message is refused", "few words" in short.text)
+        anon.post("/feedback", data={"kind": "praise", "message": "spam spam spam", "website": "http://x"})
+        with SessionLocal() as db:
+            rows = db.scalars(select(Feedback)).all()
+        check("launch: feedback is stored and bots are ignored", len(rows) == 2 and {r.kind for r in rows} == {"bug", "suggestion"})
+        listing = admin.get("/admin/feedback").text
+        check("launch: admin sees the feedback list", "The vote button does nothing" in listing and "Please add a dark mode" in listing)
+        check("launch: admin can filter by category", "dark mode" not in admin.get("/admin/feedback?kind=bug").text)
+        fid = rows[0].id
+        upd = admin.post(f"/admin/feedback/{fid}", data={"status": "planned", "admin_note": "next week"}, follow_redirects=True)
+        check("launch: admin can set a status and note", "Saved" in upd.text and "next week" in upd.text)
+        check("launch: closed items leave the open list", "next week" in admin.get("/admin/feedback?status=planned").text and "Please add a dark mode" in admin.get("/admin/feedback").text)
+        check("launch: members cannot open the admin feedback list", poster.get("/admin/feedback", follow_redirects=False).status_code in {303, 401, 403})
+        _reset_rates()
+        for _ in range(10):
+            anon.post("/feedback", data={"kind": "question", "message": "How do I change my name"})
+        limited = anon.post("/feedback", data={"kind": "question", "message": "How do I change my name"}, follow_redirects=True)
+        check("launch: the feedback form is rate limited", "Too much feedback" in limited.text)
+        _reset_rates()
 
 
 def check_base_url_resolution() -> None:

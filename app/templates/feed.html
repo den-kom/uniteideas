@@ -28,6 +28,13 @@
       {% if filter_category and filter_category not in categories %}<option value="{{ filter_category }}" selected>{{ filter_category }}</option>{% endif %}
     </select>
   </label>
+  <label>AI-generated ideas
+    <select name="ai">
+      <option value="show" {% if filter_ai == 'show' %}selected{% endif %}>Show</option>
+      <option value="hide" {% if filter_ai == 'hide' %}selected{% endif %}>Hide</option>
+      <option value="only" {% if filter_ai == 'only' %}selected{% endif %}>Only these</option>
+    </select>
+  </label>
   <label>Sort
     <select name="sort">
       <option value="top" {% if sort == 'top' %}selected{% endif %}>Most voted</option>

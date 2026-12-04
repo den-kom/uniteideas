@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Feedback - UniteIdeas admin{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Feedback</h1><a href="/admin">Admin home</a></div>
+
+<form class="filters" method="get" action="/admin/feedback">
+  <label>Category
+    <select name="kind">
+      <option value="">All{% if new_counts %} ({{ new_counts.values()|sum }} new){% endif %}</option>
+      {% for slug, k in kinds.items() %}<option value="{{ slug }}" {% if kind == slug %}selected{% endif %}>{{ k[0] }}{% if new_counts.get(slug) %} ({{ new_counts[slug] }} new){% endif %}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Show
+    <select name="status">
+      <option value="open" {% if status == 'open' %}selected{% endif %}>Open (new, seen, planned)</option>
+      <option value="all" {% if status == 'all' %}selected{% endif %}>Everything</option>
+      {% for s in statuses %}<option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+  </label>
+  <button class="btn small">Filter</button>
+</form>
+
+{% for r in rows %}
+<article class="idea-card" style="display:block">
+  <p class="chips">
+    <span class="chip">{{ kinds[r.kind][0] if r.kind in kinds else r.kind }}</span>
+    <span class="chip chip-plain">{{ r.status }}</span>
+    <span class="chip chip-plain">{{ r.created_at.strftime('%d %b %Y %H:%M') }}</span>
+    {% if r.page %}<span class="chip chip-plain">{{ r.page }}</span>{% endif %}
+  </p>
+  <p style="white-space:pre-wrap">{{ r.message }}</p>
+  <p class="fine">{% if r.reply_email %}Reply to <a href="mailto:{{ r.reply_email }}">{{ r.reply_email }}</a>{% else %}No reply address{% endif %}</p>
+  <form method="post" action="/admin/feedback/{{ r.id }}" class="filters">
+    <label>Status
+      <select name="status">{% for s in statuses %}<option value="{{ s }}" {% if r.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+    </label>
+    <label>Your note
+      <input type="text" name="admin_note" value="{{ r.admin_note }}" maxlength="1000" />
+    </label>
+    <button class="btn small">Save</button>
+  </form>
+</article>
+{% else %}
+<p class="fine">Nothing here.</p>
+{% endfor %}
+{% endblock %}

@@ -22,6 +22,7 @@ LIMITS: dict[str, tuple[int, int]] = {
     "verify_ip": (20, 15 * 60),  # bad or repeated link/password attempts per address
     "password_fail": (6, 15 * 60),  # wrong passwords per email
     "invite_ip": (5, 60 * 60),  # "ask for an invite" submissions per address
+    "feedback_ip": (10, 60 * 60),  # feedback messages per address
     "password_fail_ip": (20, 15 * 60),  # wrong passwords per address
 }
 

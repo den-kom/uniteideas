@@ -74,6 +74,7 @@ def feed(
     type: str = "all",
     category: str = "",
     sort: str = "top",
+    ai: str = "show",
     page: int = 1,
     db: Session = Depends(get_db),
     user: User | None = Depends(current_user),
@@ -83,6 +84,10 @@ def feed(
         stmt = stmt.where(Idea.idea_type == type)
     if category.strip():
         stmt = stmt.where(Idea.category == category.strip().lower())
+    if ai == "hide":
+        stmt = stmt.where(Idea.ai_generated.is_(False))
+    elif ai == "only":
+        stmt = stmt.where(Idea.ai_generated.is_(True))
     stmt = (
         stmt.order_by(desc(Idea.created_at))
         if sort == "new"
@@ -101,7 +106,7 @@ def feed(
     base = "/ideas" + (f"?category={quote(cat)}" if cat else "")
     joiner = "&" if "?" in base else "?"
     canonical = absolute(base + (f"{joiner}page={page}" if page > 1 else ""))
-    robots = "noindex,follow" if (type != "all" or sort != "top") else None
+    robots = "noindex,follow" if (type != "all" or sort != "top" or ai in {"hide", "only"}) else None
     title = f"{cat.title()} ideas - UniteIdeas" if cat else "Browse ideas - UniteIdeas"
 
     return render(
@@ -112,6 +117,7 @@ def feed(
             "filter_type": type,
             "filter_category": category,
             "sort": sort,
+            "filter_ai": ai,
             "categories": categories,
             "my_votes": _my_votes(db, user, ideas),
             "page": page,

@@ -95,6 +95,11 @@ FAQ = [
 ]
 
 
+@router.get("/about-the-author")
+def about_the_author(request: Request, user: User | None = Depends(current_user)):
+    return render(request, "about_author.html", {}, user=user)
+
+
 @router.get("/how-it-works")
 def how_it_works(request: Request, user: User | None = Depends(current_user)):
     return render(request, "how_it_works.html", {}, user=user)
