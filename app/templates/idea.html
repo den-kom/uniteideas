@@ -19,6 +19,7 @@
   {% endif %}
   <p class="meta">
     {{ idea.idea_type }} &middot; {{ idea.category }} &middot;
+    {% if idea.ai_generated %}<span class="chip chip-ai" title="The poster says an AI came up with this idea">AI-generated</span> &middot;{% endif %}
     by {{ idea.owner.display_name }} &middot;
     {{ idea.created_at.strftime('%d %b %Y') }}
   </p>
@@ -43,7 +44,7 @@
   {% endif %}
 
   <section class="proof-box">
-    <h2>Proof of authorship</h2>
+    <h2>Timestamp</h2>
     {% if proof %}
     <ol class="proof-steps">
       <li class="pass">

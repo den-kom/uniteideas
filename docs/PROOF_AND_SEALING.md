@@ -1,4 +1,4 @@
-# Proof of authorship and sealed detail
+# Timestamps and sealed detail
 
 ## What a proof claims
 

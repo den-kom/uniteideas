@@ -51,6 +51,7 @@
     <p class="chips">
       <a class="chip chip-{{ idea.idea_type }}" href="/ideas?type={{ idea.idea_type }}">{{ idea.idea_type }}</a>
       <a class="chip" href="/ideas?category={{ idea.category|urlencode }}">{{ idea.category }}</a>
+      {% if idea.ai_generated %}<span class="chip chip-ai" title="The poster says an AI came up with this idea"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor"/></svg> AI-generated</span>{% endif %}
       {% if idea.has_sealed_detail and not idea.sealed_is_public %}<span class="chip chip-seal">sealed detail</span>{% endif %}
       <span class="chip chip-plain">{{ idea.created_at.strftime('%d %b %Y') }}</span>
     </p>

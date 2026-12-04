@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}How UniteIdeas works - share, seal, prove, build together{% endblock %}
-{% block meta_description %}Share a one-page idea, keep the details sealed, get a timestamped receipt, then find people to build it with. Here is how each step works.{% endblock %}
+{% block title %}How UniteIdeas works - share, seal, timestamp, build together{% endblock %}
+{% block meta_description %}Share a one-page idea, keep the details sealed, get a timestamp, then find people to build it with. Here is how each step works.{% endblock %}
 {% block jsonld %}{{ jsonld(site_jsonld()) }}{% endblock %}
 {% block content %}
 <h1>How UniteIdeas works</h1>
-<p class="lede">Good ideas die when their owner is afraid to share them. Here is how UniteIdeas takes that fear away, step by step.</p>
+<p class="lede">Good ideas are lost when people are afraid to share them, or find out someone got there first and give up. Here is how UniteIdeas helps, step by step.</p>
 
 <ol class="steps">
   <li>
@@ -17,7 +17,7 @@
   </li>
   <li>
     <h2>Keep the receipt</h2>
-    <p>The moment you submit, you get a receipt: a fingerprint of your idea and the time. The fingerprint also goes to public timestamp servers that record it in the Bitcoin blockchain. Anyone can <a href="/verify">verify it</a> later; nobody needs to trust us.</p>
+    <p>The moment you submit, you get a receipt: a fingerprint of your idea and the time. It is a mark in time, not a claim of ownership. The fingerprint also goes to public timestamp servers that record it in the Bitcoin blockchain. Anyone can <a href="/verify">verify it</a> later; nobody needs to trust us.</p>
   </li>
   <li>
     <h2>Get votes</h2>

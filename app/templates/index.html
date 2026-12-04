@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_ideas.html" import idea_card with context %}
-{% block title %}UniteIdeas - share it, prove it, build it{% endblock %}
-{% block meta_description %}Share a one-page summary of your idea, keep the details sealed, and get a timestamped receipt. Then find people who want to help build it.{% endblock %}
+{% block title %}UniteIdeas - share it, timestamp it, build it{% endblock %}
+{% block meta_description %}Share a one-page summary of your idea, keep the details sealed, and mark the moment with a timestamp. Then find people who want to help build it.{% endblock %}
 
 {% block jsonld %}{{ jsonld(site_jsonld()) }}{% endblock %}
 
@@ -10,10 +10,10 @@
 {# Hero copy lives here so the slogan is a one-line change. Alternatives are listed in docs/REBUILD_PROGRESS.md. #}
 <section class="hero">
   <div class="hero-copy">
-    <h1>Share it. Prove it. Build it.</h1>
+    <h1>Share it. Timestamp it. Build it.</h1>
     <p class="lede">
-      Publish your idea, get a timestamped receipt that shows you had it first,
-      then team up with people who want to build a proof of concept with you.
+      Publish your idea and leave a mark in time with a timestamped receipt,
+      then team up with people who want to build a proof of concept with you. No idea is made alone.
     </p>
     <div class="hero-actions">
       <a class="btn" href="{{ '/submit' if user else '/login' }}">{{ 'Share an idea' if user else 'Join and share an idea' }}</a>
@@ -42,8 +42,8 @@
         <path d="M32 8l18 7v15c0 12-8 21-18 26C22 51 14 42 14 30V15z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
         <path d="M23 31l7 7 12-14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <h3>2. Verify your idea</h3>
-      <p>You get a receipt with the time you shared it. Anyone can check it, so the credit stays yours.</p>
+      <h3>2. Timestamp your idea</h3>
+      <p>You get a receipt with the time you shared it, a mark in the history of the idea. Anyone can check it.</p>
     </a>
     </li>
     <li>

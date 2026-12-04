@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Send feedback - UniteIdeas{% endblock %}
+{% block content %}
+<h1>Send feedback</h1>
+<p class="lede">UniteIdeas is built by one person and shaped by what you tell me. Pick what fits best and write as much or as little as you like.</p>
+
+<form method="post" action="/feedback" class="stack form narrow">
+  <fieldset class="kind-list">
+    <legend class="fine">What is it about?</legend>
+    {% for slug, k in kinds.items() %}
+    <label>
+      <input type="radio" name="kind" value="{{ slug }}" required {% if selected == slug %}checked{% endif %} />
+      {{ k[0] }}
+      <span class="fine">{{ k[1] }}</span>
+    </label>
+    {% endfor %}
+  </fieldset>
+  <label>Your message
+    <textarea name="message" rows="6" required minlength="5" maxlength="4000" placeholder="What happened, or what would you like? For a bug: what you clicked and what you expected."></textarea>
+  </label>
+  <label>Your email <span class="fine">(optional, only if you want a reply{% if user %}; we will use your account email if you leave it empty{% endif %})</span>
+    <input type="email" name="reply_email" autocomplete="email" />
+  </label>
+  <input type="hidden" name="from_page" value="{{ from_page }}" />
+  <div aria-hidden="true" style="position:absolute;left:-9999px"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <button class="btn">Send feedback</button>
+  <p class="fine">Reporting an idea or another member? Use the report button on the idea so a moderator sees it straight away.</p>
+</form>
+<script>
+(function () {
+  var f = document.querySelector('input[name="from_page"]');
+  if (f && !f.value && document.referrer) { try { f.value = new URL(document.referrer).pathname; } catch (e) {} }
+})();
+</script>
+{% endblock %}

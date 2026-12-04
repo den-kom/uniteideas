@@ -11,8 +11,8 @@
       } catch (e) {}
     })();
   </script>
-  <title>{% block title %}UniteIdeas - share an idea, keep the proof, find a team{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}UniteIdeas is a community for people with ideas. Share a public one-pager, seal the details, keep a timestamped proof, and find others who want to build it with you.{% endblock %}" />
+  <title>{% block title %}UniteIdeas - share an idea, timestamp it, find a team{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}UniteIdeas is a community for people with ideas. Share a public one-pager, seal the details, add a timestamp, and find others who want to build it with you.{% endblock %}" />
   <link rel="canonical" href="{% block canonical %}{{ canonical_url }}{% endblock %}" />
   <meta name="robots" content="{{ robots or ('noindex,nofollow' if noindex else 'index,follow') }}" />
   <meta property="og:site_name" content="UniteIdeas" />
@@ -84,15 +84,16 @@
     UniteIdeas is a community where you can share ideas, secure them in real time and build them with others.
   </p>
   <p class="fine">
-    Proof receipts are evidence that content existed at a given time. They are not patents and not legal advice.
+    Timestamp receipts are a reference in time. They do not prove who had an idea first, and they are not patents or legal advice.
   </p>
   <nav class="fine footer-links" aria-label="Footer">
-    <a href="/about">About</a> · <a href="/how-it-works">How it works</a> · <a href="/faq">FAQ</a> ·
+    <a href="/about">About</a> · <a href="/about-the-author">About the author</a> · <a href="/how-it-works">How it works</a> · <a href="/faq">FAQ</a> ·
     <a href="/categories">Categories</a> · <a href="/link-ideas">Link Ideas</a> · <a href="/connect-teams">Connect Teams</a> ·
-    <a href="/contact">Contact</a> ·
+    <a href="/contact">Contact</a> · <a href="/feedback">Send feedback</a> ·
     <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/community-rules">Community rules</a>
   </nav>
 </footer>
+<a class="feedback-pill" href="/feedback" data-feedback-link>Feedback</a>
 <script>
   (function () {
     var root = document.documentElement;

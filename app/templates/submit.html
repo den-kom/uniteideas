@@ -25,6 +25,16 @@
            value="{{ draft.summary or '' }}" placeholder="A clip-on guard that stops pets' tails getting caught in chair castors." />
   </label>
 
+  <label class="check">
+    <input type="checkbox" name="ai_generated" value="1"{% if draft.ai_generated %} checked{% endif %} />
+    An AI came up with this idea
+  </label>
+  <p class="fine">
+    Tick this if an AI invented the idea itself. It then shows an "AI-generated" label, and people can filter
+    these out. Using AI to help you write up your own idea is fine and needs no tick.
+    See <a href="/terms#ai">our AI policy</a>.
+  </p>
+
   <div class="two-up">
     <label>Type
       <select name="idea_type">
@@ -51,7 +61,7 @@
   </label>
   <p class="fine">
     Sealed text is encrypted at rest. Only its fingerprint is published, which is
-    enough to prove later that this exact text existed today.
+    enough to show later that this exact text existed today.
   </p>
 
   <label>Attachment (optional — PDF, PNG or JPEG, max 10MB)

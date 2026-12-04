@@ -1,6 +1,6 @@
 # UniteIdeas
 
-Share an idea safely, prove when you shared it, and build it with other people.
+Share an idea, leave a timestamp as a reference in time, and build it with other people.
 
 Sign up, share a public one-pager with an optional sealed detail, get a receipt and a public
 timestamp, back ideas, and form teams. Robots (AgentBob) will help with housekeeping later; see
@@ -45,7 +45,7 @@ systemctl --user status uniteideas
 | Audit log | Staff actions that change or reveal something, including sealed-detail views. |
 | SEO | Canonical links, sitemap.xml, robots.txt, structured data, noindex on private pages. |
 
-## Proof of authorship
+## Timestamps and sealed detail
 
 Every submission produces a receipt at `/ideas/<id>/proof-bundle.json`. The idea's fingerprint is
 also queued for a public timestamp (OpenTimestamps, written into the Bitcoin chain). See
